@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - Book Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo">📚 Book Club</h1>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/premium">Premium</a></li>
+                    <li><a href="/login">Login</a></li>
+                    <li><a href="/signup" class="signup-btn">Sign Up</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="success-section">
+            <div class="success-container">
+                <div class="success-icon">🎉</div>
+                <h1>Welcome to Premium!</h1>
+                <p>Your payment was successful and your premium membership is now active.</p>
+                
+                <div class="success-details">
+                    <h3>What happens next?</h3>
+                    <ul>
+                        <li>✅ Your premium membership is now active</li>
+                        <li>✅ You'll receive a confirmation email shortly</li>
+                        <li>✅ Access all premium features immediately</li>
+                        <li>✅ Your subscription will renew automatically each month</li>
+                    </ul>
+                </div>
+
+                <div class="success-actions">
+                    <a href="/premium" class="btn btn-primary">Explore Premium Features</a>
+                    <a href="/" class="btn btn-secondary">Go to Home</a>
+                </div>
+
+                <div class="success-info">
+                    <p><strong>Need help?</strong> Contact our support team at support@bookclub.com</p>
+                    <p><strong>Manage subscription:</strong> You can cancel or modify your subscription anytime from your account settings.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Book Club. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+        if (token) {
+            // Update navigation for logged-in users
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.innerHTML = `
+                <li><a href="/">Home</a></li>
+                <li><a href="/premium">Premium</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            `;
+
+            // Update user's premium status
+            updateUserPremiumStatus();
+        }
+
+        async function updateUserPremiumStatus() {
+            try {
+                const response = await fetch('/auth/upgrade-to-premium', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    // Update local storage
+                    user.isPremium = true;
+                    localStorage.setItem('user', JSON.stringify(user));
+                    console.log('User upgraded to premium successfully');
+                }
+            } catch (error) {
+                console.error('Error updating premium status:', error);
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/';
+        }
+
+        // Get session ID from URL if available
+        const urlParams = new URLSearchParams(window.location.search);
+        const sessionId = urlParams.get('session_id');
+        
+        if (sessionId) {
+            console.log('Payment session ID:', sessionId);
+            // You could send this to your backend to verify the payment
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Club - Welcome to Literary Excellence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Toggle for Mobile -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="sidebar-logo">📚 Book Club</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="/" class="active"><i class="fas fa-home"></i>Home</a></li>
+                <li><a href="/premium"><i class="fas fa-crown"></i>Premium</a></li>
+                <li><a href="/login"><i class="fas fa-sign-in-alt"></i>Login</a></li>
+                <li><a href="/signup"><i class="fas fa-user-plus"></i>Sign Up</a></li>
+                <li><a href="#"><i class="fas fa-book"></i>Library</a></li>
+                <li><a href="#"><i class="fas fa-users"></i>Community</a></li>
+                <li><a href="#"><i class="fas fa-trophy"></i>Challenges</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i>Settings</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo">📚 Book Club</h1>
+                <ul class="nav-links">
+                    <li><a href="/" class="active">Home</a></li>
+                    <li><a href="/premium">Premium</a></li>
+                    <li><a href="/login">Login</a></li>
+                    <li><a href="/signup" class="signup-btn">Sign Up</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="indian-accent top-right"></div>
+            <div class="indian-accent bottom-left"></div>
+            <div class="hero-content">
+                <h1>Welcome to the Ultimate Book Club Experience</h1>
+                <p>Discover amazing books, join engaging discussions, and connect with fellow book lovers from around the world.</p>
+                <div class="cta-buttons">
+                    <a href="/signup" class="btn btn-primary">Join Our Community</a>
+                    <a href="/premium" class="btn btn-secondary">Explore Premium</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h2>What We Offer</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📖</div>
+                    <h3>Book Recommendations</h3>
+                    <p>Curated reading lists tailored to your interests and preferences.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Discussion Boards</h3>
+                    <p>Engage in meaningful conversations about your favorite books.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Reading Challenges</h3>
+                    <p>Set goals and track your reading progress throughout the year.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌟</div>
+                    <h3>Premium Content</h3>
+                    <p>Exclusive access to author interviews, book reviews, and more.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="premium-cta">
+            <div class="indian-accent center"></div>
+            <div class="premium-content">
+                <h2>Unlock Premium Benefits</h2>
+                <p>Get access to exclusive content, advanced features, and a premium community experience.</p>
+                <div class="premium-features">
+                    <ul>
+                        <li>✅ Exclusive book recommendations</li>
+                        <li>✅ Priority access to new features</li>
+                        <li>✅ Ad-free experience</li>
+                        <li>✅ Direct messaging with members</li>
+                        <li>✅ Monthly book giveaways</li>
+                    </ul>
+                </div>
+                <a href="/premium" class="btn btn-premium">Join Premium Book Club - ₹799/month</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Book Club. All rights reserved.</p>
+            <p>Made with ❤️ for book lovers everywhere</p>
+            <div class="footer-signature">
+                <p>Made by Aditya Gupta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        const token = localStorage.getItem('token');
+        if (token) {
+            // Update navigation for logged-in users
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.innerHTML = `
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="/premium">Premium</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            `;
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/';
+        }
+
+        // Sidebar functionality
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.querySelector('.sidebar');
+            const sidebarToggle = document.querySelector('.sidebar-toggle');
+            
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) {
+                    sidebar.classList.remove('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

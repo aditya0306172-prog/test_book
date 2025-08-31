@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment Gateway - Book Club</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="payment-gateway">
+        <div class="gateway-container">
+            <div class="gateway-header">
+                <h1>🔒 Secure Payment Gateway</h1>
+                <p>Complete your premium membership payment securely</p>
+            </div>
+
+            <div class="payment-summary">
+                <div class="payment-amount">₹799<span class="payment-currency">/month</span></div>
+                <p>Book Club Premium Membership</p>
+            </div>
+
+            <div class="payment-methods">
+                <h3>Choose Payment Method</h3>
+                <div class="method-tabs">
+                    <div class="method-tab active" data-method="card">
+                        <i class="fas fa-credit-card"></i>Card
+                    </div>
+                    <div class="method-tab" data-method="upi">
+                        <i class="fas fa-mobile-alt"></i>UPI
+                    </div>
+                    <div class="method-tab" data-method="netbanking">
+                        <i class="fas fa-university"></i>Net Banking
+                    </div>
+                    <div class="method-tab" data-method="wallet">
+                        <i class="fas fa-wallet"></i>Wallet
+                    </div>
+                </div>
+            </div>
+
+            <!-- Credit/Debit Card Form -->
+            <form class="payment-form active" id="cardForm">
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                </div>
+                <div class="card-row">
+                    <div class="form-group">
+                        <label for="cardName">Cardholder Name</label>
+                        <input type="text" id="cardName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="expiry">Expiry</label>
+                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV</label>
+                        <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="cardType">Card Type</label>
+                    <select id="cardType" required>
+                        <option value="">Select Card Type</option>
+                        <option value="credit">Credit Card</option>
+                        <option value="debit">Debit Card</option>
+                    </select>
+                </div>
+            </form>
+
+            <!-- UPI Form -->
+            <form class="payment-form" id="upiForm">
+                <div class="form-group">
+                    <label for="upiId">UPI ID</label>
+                    <input type="text" id="upiId" placeholder="username@bank" required>
+                </div>
+                <div class="form-group">
+                    <label>Choose UPI App</label>
+                    <div class="upi-apps">
+                        <div class="upi-app" data-app="gpay">📱 Google Pay</div>
+                        <div class="upi-app" data-app="phonepe">📱 PhonePe</div>
+                        <div class="upi-app" data-app="paytm">📱 Paytm</div>
+                        <div class="upi-app" data-app="bhim">📱 BHIM</div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Net Banking Form -->
+            <form class="payment-form" id="netbankingForm">
+                <div class="form-group">
+                    <label>Choose Your Bank</label>
+                    <div class="bank-grid">
+                        <div class="bank-option" data-bank="HDFC">🏦 HDFC Bank</div>
+                        <div class="bank-option" data-bank="ICICI">🏦 ICICI Bank</div>
+                        <div class="bank-option" data-bank="SBI">🏦 SBI</div>
+                        <div class="bank-option" data-bank="AXIS">🏦 Axis Bank</div>
+                        <div class="bank-option" data-bank="KOTAK">🏦 Kotak Bank</div>
+                        <div class="bank-option" data-bank="YES">🏦 Yes Bank</div>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Wallet Form -->
+            <form class="payment-form" id="walletForm">
+                <div class="form-group">
+                    <label>Choose Wallet</label>
+                    <div class="wallet-options">
+                        <div class="wallet-option" data-wallet="paytm">💳 Paytm</div>
+                        <div class="wallet-option" data-wallet="mobikwik">💳 MobiKwik</div>
+                        <div class="wallet-option" data-wallet="amazonpay">💳 Amazon Pay</div>
+                        <div class="wallet-option" data-wallet="freecharge">💳 FreeCharge</div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Processing your payment securely...</p>
+            </div>
+
+            <button class="pay-button" id="payButton" onclick="processPayment()">
+                <i class="fas fa-lock"></i> Pay Securely ₹799
+            </button>
+
+            <div class="security-badges">
+                <div class="security-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>256-bit SSL</span>
+                </div>
+                <div class="security-badge">
+                    <i class="fas fa-lock"></i>
+                    <span>PCI DSS</span>
+                </div>
+                <div class="security-badge">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Verified</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const sessionId = urlParams.get('session');
+        
+        if (!sessionId) {
+            window.location.href = '/premium';
+        }
+
+        let currentPaymentMethod = 'card';
+        let selectedBank = '';
+        let selectedUpiApp = '';
+        let selectedWallet = '';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePaymentGateway();
+            loadPaymentSession();
+        });
+
+        function initializePaymentGateway() {
+            const methodTabs = document.querySelectorAll('.method-tab');
+            methodTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const method = tab.dataset.method;
+                    switchPaymentMethod(method);
+                });
+            });
+
+            const bankOptions = document.querySelectorAll('.bank-option');
+            bankOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    bankOptions.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    selectedBank = option.dataset.bank;
+                });
+            });
+
+            const upiApps = document.querySelectorAll('.upi-app');
+            upiApps.forEach(app => {
+                app.addEventListener('click', () => {
+                    upiApps.forEach(opt => opt.classList.remove('selected'));
+                    app.classList.add('selected');
+                    selectedUpiApp = app.dataset.app;
+                });
+            });
+
+            const walletOptions = document.querySelectorAll('.wallet-option');
+            walletOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    walletOptions.forEach(opt => opt.classList.remove('selected'));
+                    option.classList.add('selected');
+                    selectedWallet = option.dataset.wallet;
+                });
+            });
+
+            const cardNumber = document.getElementById('cardNumber');
+            cardNumber.addEventListener('input', formatCardNumber);
+
+            const expiry = document.getElementById('expiry');
+            expiry.addEventListener('input', formatExpiry);
+
+            const cvv = document.getElementById('cvv');
+            cvv.addEventListener('input', validateCVV);
+        }
+
+        function switchPaymentMethod(method) {
+            document.querySelectorAll('.method-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-method="${method}"]`).classList.add('active');
+
+            document.querySelectorAll('.payment-form').forEach(form => {
+                form.classList.remove('active');
+            });
+            document.getElementById(`${method}Form`).classList.add('active');
+
+            currentPaymentMethod = method;
+            updatePayButton();
+        }
+
+        function formatCardNumber(e) {
+            let value = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+            let formattedValue = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formattedValue;
+        }
+
+        function formatExpiry(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2, 4);
+            }
+            e.target.value = value;
+        }
+
+        function validateCVV(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            e.target.value = value;
+        }
+
+        function updatePayButton() {
+            const payButton = document.getElementById('payButton');
+            let isValid = false;
+
+            switch (currentPaymentMethod) {
+                case 'card':
+                    isValid = validateCardForm();
+                    break;
+                case 'upi':
+                    isValid = validateUpiForm();
+                    break;
+                case 'netbanking':
+                    isValid = validateNetbankingForm();
+                    break;
+                case 'wallet':
+                    isValid = validateWalletForm();
+                    break;
+            }
+
+            payButton.disabled = !isValid;
+        }
+
+        function validateCardForm() {
+            const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            const cardName = document.getElementById('cardName').value;
+            const expiry = document.getElementById('expiry').value;
+            const cvv = document.getElementById('cvv').value;
+            const cardType = document.getElementById('cardType').value;
+
+            return cardNumber.length >= 13 && cardName.length > 0 && 
+                   expiry.length === 5 && cvv.length >= 3 && cardType !== '';
+        }
+
+        function validateUpiForm() {
+            const upiId = document.getElementById('upiId').value;
+            return upiId.includes('@') && selectedUpiApp !== '';
+        }
+
+        function validateNetbankingForm() {
+            return selectedBank !== '';
+        }
+
+        function validateWalletForm() {
+            return selectedWallet !== '';
+        }
+
+        async function loadPaymentSession() {
+            try {
+                const response = await fetch(`/payments/status/${sessionId}`);
+                if (!response.ok) {
+                    throw new Error('Payment session not found');
+                }
+                
+                const paymentData = await response.json();
+                if (paymentData.status === 'completed') {
+                    window.location.href = '/success';
+                } else if (paymentData.status === 'failed') {
+                    window.location.href = '/cancel';
+                }
+            } catch (error) {
+                console.error('Error loading payment session:', error);
+                showError('Payment session expired or invalid');
+            }
+        }
+
+        async function processPayment() {
+            const loading = document.getElementById('loading');
+            const payButton = document.getElementById('payButton');
+            const errorMessage = document.getElementById('errorMessage');
+
+            loading.classList.add('active');
+            payButton.disabled = true;
+            errorMessage.classList.remove('show');
+
+            try {
+                const paymentData = {
+                    method: currentPaymentMethod,
+                    amount: 799,
+                    currency: 'INR'
+                };
+
+                switch (currentPaymentMethod) {
+                    case 'card':
+                        paymentData.cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+                        paymentData.cardName = document.getElementById('cardName').value;
+                        paymentData.expiry = document.getElementById('expiry').value;
+                        paymentData.cvv = document.getElementById('cvv').value;
+                        paymentData.cardType = document.getElementById('cardType').value;
+                        break;
+                    case 'upi':
+                        paymentData.upiId = document.getElementById('upiId').value;
+                        paymentData.upiApp = selectedUpiApp;
+                        break;
+                    case 'netbanking':
+                        paymentData.bank = selectedBank;
+                        break;
+                    case 'wallet':
+                        paymentData.wallet = selectedWallet;
+                        break;
+                }
+
+                const response = await fetch('/payments/process', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    },
+                    body: JSON.stringify({
+                        paymentId: sessionId,
+                        paymentData: paymentData,
+                        hash: generatePaymentHash(paymentData)
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    window.location.href = result.redirectUrl;
+                } else {
+                    showError(result.error || 'Payment failed. Please try again.');
+                }
+
+            } catch (error) {
+                console.error('Payment error:', error);
+                showError('An error occurred. Please try again.');
+            } finally {
+                loading.classList.remove('active');
+                payButton.disabled = false;
+            }
+        }
+
+        function generatePaymentHash(paymentData) {
+            const dataString = JSON.stringify(paymentData) + sessionId + '799INR';
+            let hash = 0;
+            for (let i = 0; i < dataString.length; i++) {
+                const char = dataString.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return Math.abs(hash).toString(16);
+        }
+
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+        }
+
+        document.addEventListener('input', updatePayButton);
+        document.addEventListener('change', updatePayButton);
+    </script>
+</body>
+</html>

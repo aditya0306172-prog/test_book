@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Membership - Book Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar Toggle for Mobile -->
+    <button class="sidebar-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="sidebar-logo">📚 Book Club</h1>
+        </div>
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="/"><i class="fas fa-home"></i>Home</a></li>
+                <li><a href="/premium" class="active"><i class="fas fa-crown"></i>Premium</a></li>
+                <li><a href="/login"><i class="fas fa-sign-in-alt"></i>Login</a></li>
+                <li><a href="/signup"><i class="fas fa-user-plus"></i>Sign Up</a></li>
+                <li><a href="#"><i class="fas fa-book"></i>Library</a></li>
+                <li><a href="#"><i class="fas fa-users"></i>Community</a></li>
+                <li><a href="#"><i class="fas fa-trophy"></i>Challenges</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i>Settings</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo">📚 Book Club</h1>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/premium" class="active">Premium</a></li>
+                    <li><a href="/login">Login</a></li>
+                    <li><a href="/signup" class="signup-btn">Sign Up</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="premium-hero">
+            <div class="premium-hero-content">
+                <h1>Unlock Premium Book Club Access</h1>
+                <p>Join thousands of book lovers who have already upgraded to premium and are enjoying exclusive benefits.</p>
+            </div>
+        </section>
+
+        <section class="premium-features">
+            <h2>Premium Benefits</h2>
+            <div class="features-grid">
+                <div class="feature-card premium" onclick="showFeatureDetails('book-lists')">
+                    <div class="feature-icon">📚</div>
+                    <h3>Exclusive Book Lists</h3>
+                    <p>Access to curated reading lists that are only available to premium members.</p>
+                    <div class="feature-hover">Click to learn more →</div>
+                </div>
+                <div class="feature-card premium" onclick="showFeatureDetails('discussion-groups')">
+                    <div class="feature-icon">💬</div>
+                    <h3>Private Discussion Groups</h3>
+                    <p>Join exclusive discussion groups with limited membership for deeper conversations.</p>
+                    <div class="feature-hover">Click to learn more →</div>
+                </div>
+                <div class="feature-card premium" onclick="showFeatureDetails('reading-challenges')">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Advanced Reading Challenges</h3>
+                    <p>Participate in premium reading challenges with exclusive rewards and recognition.</p>
+                    <div class="feature-hover">Click to learn more →</div>
+                </div>
+                <div class="feature-card premium" onclick="showFeatureDetails('author-events')">
+                    <div class="feature-icon">🌟</div>
+                    <h3>Author Interviews & Events</h3>
+                    <p>Exclusive access to author interviews, book launches, and virtual events.</p>
+                    <div class="feature-hover">Click to learn more →</div>
+                </div>
+                <div class="feature-card premium" onclick="showFeatureDetails('priority-support')">
+                    <div class="feature-icon">📱</div>
+                    <h3>Priority Support</h3>
+                    <p>Get faster response times and dedicated support for all your questions.</p>
+                    <div class="feature-hover">Click to learn more →</div>
+                </div>
+                <div class="feature-card premium" onclick="showFeatureDetails('monthly-giveaways')">
+                    <div class="feature-icon">🎁</div>
+                    <h3>Monthly Giveaways</h3>
+                    <p>Enter exclusive monthly book giveaways and win signed copies from your favorite authors.</p>
+                    <div class="feature-hover">Click to learn more →</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section">
+            <div class="pricing-container">
+                <h2>Simple, Transparent Pricing</h2>
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3>Premium Membership</h3>
+                        <div class="price">
+                            <span class="currency">₹</span>
+                            <span class="amount">799</span>
+                            <span class="period">/month</span>
+                        </div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li>✅ All premium features included</li>
+                        <li>✅ Cancel anytime</li>
+                        <li>✅ No hidden fees</li>
+                        <li>✅ 30-day money-back guarantee</li>
+                    </ul>
+                    <button id="joinPremiumBtn" class="btn btn-premium">Join Premium Book Club</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="message" class="message"></div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Book Club. All rights reserved.</p>
+            <div class="footer-signature">
+                <p>Made by Aditya Gupta</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+        if (token) {
+            // Update navigation for logged-in users
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.innerHTML = `
+                <li><a href="/">Home</a></li>
+                <li><a href="/premium" class="active">Premium</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            `;
+
+            // If user is already premium, show different content
+            if (user.isPremium) {
+                showPremiumContent();
+            }
+        }
+
+        function showPremiumContent() {
+            const pricingSection = document.querySelector('.pricing-section');
+            pricingSection.innerHTML = `
+                <div class="pricing-container">
+                    <h2>🎉 You're Already a Premium Member!</h2>
+                    <div class="pricing-card premium-active">
+                        <div class="pricing-header">
+                            <h3>Premium Membership Active</h3>
+                            <div class="status">✅ Active</div>
+                        </div>
+                        <p>Enjoy all the premium benefits! You have access to exclusive content, discussion groups, and more.</p>
+                        <a href="/" class="btn btn-primary">Go to Home</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        document.getElementById('joinPremiumBtn').addEventListener('click', async () => {
+            if (!token) {
+                showMessage('Please login or signup first to join premium', 'error');
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 2000);
+                return;
+            }
+
+            try {
+                const response = await fetch('/payments/checkout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        userId: user.id,
+                        userEmail: user.email,
+                        amount: 799,
+                        paymentMethod: 'card'
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Redirect to custom payment gateway
+                    window.location.href = data.paymentUrl;
+                } else {
+                    showMessage(data.error || 'Failed to create payment session', 'error');
+                }
+            } catch (error) {
+                console.error('Checkout error:', error);
+                showMessage('An error occurred. Please try again.', 'error');
+            }
+        });
+
+        function showMessage(message, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = message;
+            messageDiv.className = `message ${type}`;
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/';
+        }
+
+        // Function to show feature details when cards are clicked
+        function showFeatureDetails(featureType) {
+            const featureDetails = {
+                'book-lists': {
+                    title: 'Exclusive Book Lists',
+                    description: 'Get access to our curated monthly book recommendations, seasonal reading lists, and personalized suggestions based on your reading preferences. Our expert librarians handpick each title.',
+                    benefits: ['Monthly themed collections', 'Personalized recommendations', 'New releases alerts', 'Hidden gems discovery']
+                },
+                'discussion-groups': {
+                    title: 'Private Discussion Groups',
+                    description: 'Join intimate, focused discussion groups with limited membership (max 15 people) for deeper, more meaningful conversations about books.',
+                    benefits: ['Small group discussions', 'Expert moderators', 'Focused conversations', 'Regular meetups']
+                },
+                'reading-challenges': {
+                    title: 'Advanced Reading Challenges',
+                    description: 'Participate in exclusive reading challenges with unique rewards, recognition, and the chance to win special prizes.',
+                    benefits: ['Custom challenges', 'Progress tracking', 'Achievement badges', 'Exclusive rewards']
+                },
+                'author-events': {
+                    title: 'Author Interviews & Events',
+                    description: 'Attend exclusive virtual events, author interviews, book launches, and Q&A sessions with your favorite writers.',
+                    benefits: ['Live author Q&As', 'Book launch events', 'Behind-the-scenes content', 'Exclusive interviews']
+                },
+                'priority-support': {
+                    title: 'Priority Support',
+                    description: 'Get faster response times and dedicated support for all your questions and technical issues.',
+                    benefits: ['24-hour response time', 'Dedicated support team', 'Priority ticket handling', 'Direct contact options']
+                },
+                'monthly-giveaways': {
+                    title: 'Monthly Giveaways',
+                    description: 'Enter exclusive monthly book giveaways and win signed copies, limited editions, and special collector items from your favorite authors.',
+                    benefits: ['Monthly contests', 'Signed copies', 'Limited editions', 'Collector items']
+                }
+            };
+
+            const feature = featureDetails[featureType];
+            if (feature) {
+                const modal = document.createElement('div');
+                modal.className = 'feature-modal';
+                modal.innerHTML = `
+                    <div class="feature-modal-content">
+                        <span class="feature-modal-close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                        <h2>${feature.title}</h2>
+                        <p>${feature.description}</p>
+                        <h3>What you get:</h3>
+                        <ul>
+                            ${feature.benefits.map(benefit => `<li>✅ ${benefit}</li>`).join('')}
+                        </ul>
+                        <button class="btn btn-primary" onclick="this.parentElement.parentElement.remove()">Got it!</button>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+        }
+
+        // Sidebar functionality
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.querySelector('.sidebar');
+            const sidebarToggle = document.querySelector('.sidebar-toggle');
+            
+            if (window.innerWidth <= 1024) {
+                if (!sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) {
+                    sidebar.classList.remove('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

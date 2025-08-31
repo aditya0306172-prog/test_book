@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Cancelled - Book Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo">📚 Book Club</h1>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/premium">Premium</a></li>
+                    <li><a href="/login">Login</a></li>
+                    <li><a href="/signup" class="signup-btn">Sign Up</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="cancel-section">
+            <div class="cancel-container">
+                <div class="cancel-icon">😔</div>
+                <h1>Payment Cancelled</h1>
+                <p>No worries! Your payment was cancelled and you haven't been charged.</p>
+                
+                <div class="cancel-details">
+                    <h3>What happened?</h3>
+                    <ul>
+                        <li>❌ No charges were made to your account</li>
+                        <li>❌ Your premium membership was not activated</li>
+                        <li>❌ You can try again anytime</li>
+                        <li>❌ No subscription was created</li>
+                    </ul>
+                </div>
+
+                <div class="cancel-actions">
+                    <a href="/premium" class="btn btn-primary">Try Again</a>
+                    <a href="/" class="btn btn-secondary">Go to Home</a>
+                </div>
+
+                <div class="cancel-info">
+                    <p><strong>Having trouble?</strong> Contact our support team at support@bookclub.com</p>
+                    <p><strong>Questions about pricing?</strong> Check out our <a href="/premium">premium features</a> to see what you'll get.</p>
+                </div>
+
+                <div class="cancel-reassurance">
+                    <h3>Still interested in Premium?</h3>
+                    <p>Premium membership gives you access to exclusive book recommendations, private discussion groups, author interviews, and much more. Join thousands of satisfied members who love the enhanced reading experience!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Book Club. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Check if user is logged in
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+        if (token) {
+            // Update navigation for logged-in users
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.innerHTML = `
+                <li><a href="/">Home</a></li>
+                <li><a href="/premium">Premium</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            `;
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = '/';
+        }
+    </script>
+</body>
+</html>
